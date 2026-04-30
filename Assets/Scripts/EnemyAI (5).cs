@@ -195,12 +195,4 @@ public class EnemyAI : MonoBehaviour
             if (p.name == param) return true;
         return false;
     }
-
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-    }
 }
