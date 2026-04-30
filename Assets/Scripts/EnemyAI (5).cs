@@ -3,8 +3,6 @@ using UnityEngine;
 [RequireComponent(typeof(CharacterController))]
 public class EnemyAI : MonoBehaviour
 {
-    [Header("References")]
-    public Transform player;
 
     [Header("Movement")]
     public float moveSpeed     = 3.5f;
@@ -22,6 +20,7 @@ public class EnemyAI : MonoBehaviour
     private enum State { Idle, Chase, Attack }
     private State currentState = State.Idle;
 
+    private Transform player;
     private float attackTimer  = 0f;
     private float verticalVelocity = 0f;
     private CharacterController controller;
@@ -37,7 +36,7 @@ public class EnemyAI : MonoBehaviour
         controller.center = new Vector3(0f, 1f, 0f);
         controller.radius = 0.6f;
 
-        // ✅ Start with a full cooldown so no instant attack on first contact
+        // Start with a full cooldown so no instant attack on first contact
         attackTimer = 0f;
         if (player == null)
         {
@@ -49,16 +48,6 @@ public class EnemyAI : MonoBehaviour
 
     void Update()
     {
-        if (player == null) return;
-
-        // ✅ ADD THIS: Check if the player is dead. If yes, stop moving and do nothing.
-        PlayerHealth pHealth = player.GetComponent<PlayerHealth>();
-        if (pHealth != null && pHealth.isDead)
-        {
-            SetAnimation("isWalking", false);
-            return; 
-        }
-
         float distance = HorizontalDistance(transform.position, player.position);
 
         switch (currentState)
@@ -67,8 +56,6 @@ public class EnemyAI : MonoBehaviour
             case State.Chase:  HandleChase(distance);  break;
             case State.Attack: HandleAttack(distance); break;
         }
-
-        ApplyGravity();
     }
 
     // ── States ────────────────────────────────────────────────────────────────
@@ -106,7 +93,6 @@ public class EnemyAI : MonoBehaviour
         SetAnimation("isWalking", false);
         FacePlayer();
 
-        // ✅ Player ran away — chase them
         if (distance > attackRange)
         {
             TransitionTo(State.Chase);
@@ -145,14 +131,6 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void ApplyGravity()
-    {
-        if (controller.isGrounded && verticalVelocity < 0f)
-            verticalVelocity = -2f;
-
-        verticalVelocity += gravity * Time.deltaTime;
-        controller.Move(new Vector3(0f, verticalVelocity, 0f) * Time.deltaTime);
-    }
 
     void PerformAttack()
     {
@@ -162,8 +140,6 @@ public class EnemyAI : MonoBehaviour
     }
         void DealDamage()
     {
-        // Double-check the player hasn't been destroyed or deleted
-        if (player == null) return;
 
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
         if (playerHealth != null)
@@ -191,7 +167,7 @@ public class EnemyAI : MonoBehaviour
     bool HasParameter(string param)
     {
         if (animator == null) return false;
-        foreach (AnimatorControllerParameter p in animator.parameters)
+        foreach (var p in animator.parameters)
             if (p.name == param) return true;
         return false;
     }
