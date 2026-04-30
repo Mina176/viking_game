@@ -46,8 +46,6 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
-        if (player == null) return;
-
         HandleMouseInput();
         HandleZoom();
         UpdateCameraPosition(false); // Smooth movement

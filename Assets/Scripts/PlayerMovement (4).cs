@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform cameraTransform;
 
     [Header("Combat")]
-    [SerializeField] private WeaponDamage mySwordScript; // ✅ Added sword reference
+    [SerializeField] private WeaponDamage mySwordScript; //  Added sword reference
     [SerializeField] private PlayerHealth myHealth;
     [SerializeField] private float attackCooldown = 1f; // Change this in Inspector to match your animation length
     private float nextAttackTime = 0f;
@@ -66,11 +66,11 @@ void HandleBlock()
         HandleMovement();
         ApplyGravity();
         HandleAttack(); 
-        HandleBlock();// ✅ Added attack check to the update loop
+        HandleBlock();//  Added attack check to the update loop
     }
   void HandleAttack()
 {
-    // ✅ Block attacks if the game isn't ready yet
+    //  Block attacks if the game isn't ready yet
     if (GameManager.instance == null || !GameManager.instance.isPlaying) return;
 
     if (EventSystem.current.IsPointerOverGameObject()) return;

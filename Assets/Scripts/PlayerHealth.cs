@@ -23,7 +23,7 @@ public void TakeDamage(int damage, Transform attacker)
     {
         if (isDead) return; 
 
-        // ✅ I-FRAMES: If we took damage less than 0.5 seconds ago, ignore this extra hit!
+        //  I-FRAMES: If we took damage less than 0.5 seconds ago, ignore this extra hit!
         if (Time.time < nextDamageTime) return;
 
         if (isBlocking)
@@ -32,7 +32,7 @@ public void TakeDamage(int damage, Transform attacker)
             return; 
         }
 
-        // ✅ Lock out further damage for 0.5 seconds
+        //  Lock out further damage for 0.5 seconds
         nextDamageTime = Time.time + 0.5f;
 
         currentHealth -= damage;
@@ -53,7 +53,7 @@ public void TakeDamage(int damage, Transform attacker)
 
     void Die()
     {
-        // ✅ 2. Mark as dead so TakeDamage never runs this again
+        //  2. Mark as dead so TakeDamage never runs this again
         isDead = true; 
         if (GameManager.instance != null) GameManager.instance.GameOver();
         Debug.Log("Player is dead!");

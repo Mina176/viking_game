@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
 
        if (isRestarting)
         {
-            // ✅ Skip main menu, go straight into game
+            //  Skip main menu, go straight into game
             isRestarting = false;
             startScreen.SetActive(false);
             Time.timeScale = 1f;
@@ -49,10 +49,10 @@ StartCoroutine(EnablePlayerNextFrame());
     }
 private System.Collections.IEnumerator EnablePlayerNextFrame()
 {
-    yield return new WaitForSecondsRealtime(0.1f); // ✅ Real time, not game time
-    isPlaying = true;  // ✅ Now attacks are allowed
+    yield return new WaitForSecondsRealtime(0.1f); //  Real time, not game time
+    isPlaying = true;  //  Now attacks are allowed
 }
-    void Update() // ✅ Removed static
+    void Update() //  Removed static
     {
         if (Time.timeScale == 0f)
         {
@@ -82,7 +82,7 @@ private System.Collections.IEnumerator EnablePlayerNextFrame()
     }
         isPlaying = false; 
         gameOverScreen.SetActive(true);
-        Time.timeScale = 0f; // ✅ Added — pauses the game on death
+        Time.timeScale = 0f; //  Added — pauses the game on death
 
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
@@ -90,7 +90,7 @@ private System.Collections.IEnumerator EnablePlayerNextFrame()
 
     public void RestartGame()
     {isRestarting = true; 
-        Time.timeScale = 1f; // ✅ Added — prevents scene loading while paused
+        Time.timeScale = 1f; //  Added — prevents scene loading while paused
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }

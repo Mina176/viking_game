@@ -38,7 +38,7 @@ public class WorldHealthBar : MonoBehaviour
     {
         isDead = true;
         
-        // ✅ ADD THIS: Find the player and heal them!
+        //  ADD THIS: Find the player and heal them!
         PlayerHealth player = FindObjectOfType<PlayerHealth>();
         if (player != null)
         {

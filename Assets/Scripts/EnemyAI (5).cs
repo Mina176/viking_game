@@ -99,7 +99,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        // ✅ attackTimer only counts down inside Attack state
+        //  attackTimer only counts down inside Attack state
         attackTimer -= Time.deltaTime;
 
         if (attackTimer <= 0f)
