@@ -11,10 +11,7 @@ public class GameManager : MonoBehaviour
     public GameObject startScreen;
     public GameObject gameOverScreen;
 
-    [Header("Kill Counter")]
-    public Text killText;
-    private int kills = 0;
-[HideInInspector] public bool isPlaying = false;
+    [HideInInspector] public bool isPlaying = false;
 
     void Awake()
     {
@@ -27,7 +24,6 @@ public class GameManager : MonoBehaviour
         isPlaying = false;
         startScreen.SetActive(true);
         gameOverScreen.SetActive(false);
-        if (killText != null) killText.text = "Kills: 0";
 
        if (isRestarting)
         {
@@ -69,24 +65,17 @@ private System.Collections.IEnumerator EnablePlayerNextFrame()
     {
         startScreen.SetActive(false);
         Time.timeScale = 1f;
-isPlaying = false;
-
-    Input.ResetInputAxes();     StartCoroutine(EnablePlayerNextFrame());
-
+        isPlaying = false;
+        Input.ResetInputAxes(); 
+        StartCoroutine(EnablePlayerNextFrame());
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
-    }
-
-    public void AddKill()
-    {
-        kills++;
-        if (killText != null) killText.text = "Kills: " + kills;
     }
 
     public void GameOver()
 
     {
-            if (gameOverScreen == null)
+        if (gameOverScreen == null)
     {
         Debug.LogError("GameOver panel is NOT assigned in GameManager Inspector!");
         return;

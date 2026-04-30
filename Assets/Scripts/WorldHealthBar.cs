@@ -38,9 +38,6 @@ public class WorldHealthBar : MonoBehaviour
     {
         isDead = true;
         
-        if (GameManager.instance != null) GameManager.instance.AddKill();
-        Debug.Log("Enemy Dead!");
-
         // ✅ ADD THIS: Find the player and heal them!
         PlayerHealth player = FindObjectOfType<PlayerHealth>();
         if (player != null)
